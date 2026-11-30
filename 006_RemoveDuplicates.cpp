@@ -2,21 +2,20 @@
 using namespace std;
 class Solution {
 public:
-    bool hasCycle(ListNode *head) {
+    ListNode* deleteDuplicates(ListNode* head) {
 
-        ListNode* slow = head;
-        ListNode* fast = head;
+        ListNode* current = head;
 
-        while (fast != nullptr && fast->next != nullptr) {
+        while (current != nullptr && current->next != nullptr) {
 
-            slow = slow->next;
-            fast = fast->next->next;
-
-            if (slow == fast) {
-                return true;
+            if (current->val == current->next->val) {
+                current->next = current->next->next;
+            }
+            else {
+                current = current->next;
             }
         }
 
-        return false;
+        return head;
     }
 };
